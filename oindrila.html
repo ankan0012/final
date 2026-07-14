@@ -1,0 +1,477 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR OWINDRILA</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0d0a0c;
+            --glass-card: rgba(22, 16, 19, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f5f0f2;
+            --text-secondary: #b5a7ad;
+            --neon-glow: #ff7597;
+            --neon-blue: #7fa6ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Dynamic Interaction Particle Canvas Backdrop */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Premium Title Matrix */
+        h1.main-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-align: center;
+            margin-bottom: 2rem;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: luxuryReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .glow-word {
+            background: linear-gradient(45deg, var(--neon-glow), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 117, 151, 0.2);
+        }
+
+        /* Premium Dashboard Card Container */
+        .dashboard-card {
+            position: relative;
+            background: var(--glass-card);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3.5rem 3rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 1;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            transform: scale(0.9) translateY(30px);
+        }
+
+        /* Ambient Light Strips */
+        .card-glow {
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: calc(100% + 100px);
+            height: calc(100% + 100px);
+            background: radial-gradient(circle, rgba(255,117,151,0.08) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* SVG Interactive Plushie Rig */
+        .stage-visual {
+            position: relative;
+            height: 120px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .plushie-matrix {
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .float-animation {
+            animation: dynamicFloat 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes dynamicFloat {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            100% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        /* Typography */
+        .prompt-text {
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .sub-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Control UI */
+        .control-btn {
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 100%);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 32px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .control-btn:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-matrix {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            height: 60px;
+            align-items: center;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(90deg, #ff7597, #f35580);
+            border: none;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(255, 117, 151, 0.3);
+        }
+
+        .btn-confirm:hover {
+            background: linear-gradient(90deg, #ff8da9, #f56c91);
+            box-shadow: 0 12px 30px rgba(255, 117, 151, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-escape {
+            position: absolute;
+            white-space: nowrap;
+            transition: all 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        /* Micro Indicator Pills */
+        .status-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--neon-glow);
+            text-transform: uppercase;
+        }
+
+        /* Spotify Embedded Dynamic Layer */
+        .spotify-container {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: scale(0.95);
+            animation: panelFadeIn 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes luxuryReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes panelFadeIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes cardVibrate {
+            0%, 100% { transform: translate(0, 0); }
+            20%, 60% { transform: translate(-4px, 2px); }
+            40%, 80% { transform: translate(4px, -2px); }
+        }
+
+        .vibrate-effect {
+            animation: cardVibrate 0.2s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <h1 class="main-title"><span class="glow-word">FOR OWINDRILA</span></h1>
+
+    <!-- STAGE 1: ENTRY SCREEN -->
+    <div id="card-stage-1" class="dashboard-card">
+        <div class="card-glow"></div>
+        <div class="stage-visual">
+            <svg class="plushie-matrix float-animation" viewBox="0 0 100 100">
+                <circle cx="30" cy="30" r="12" fill="#3a3236"/>
+                <circle cx="70" cy="30" r="12" fill="#3a3236"/>
+                <circle cx="50" cy="55" r="28" fill="#3a3236"/>
+                <ellipse cx="50" cy="62" rx="12" ry="9" fill="#262023"/>
+                <circle cx="40" cy="48" r="3.5" fill="#ff7597"/>
+                <circle cx="60" cy="48" r="3.5" fill="#ff7597"/>
+            </svg>
+        </div>
+        <h2 class="prompt-text">Verification Required</h2>
+        <p class="sub-text">I appreciate the late night late-night talks, early texts, and your presence in my circle. Uncover the dynamic terminal environment built exclusively for you.</p>
+        <button class="control-btn" onclick="transitionStage(1, 2)">Initialize Sequence ➔</button>
+    </div>
+
+    <!-- STAGE 2: PHYSICAL PLUSHIE INTERACTION -->
+    <div id="card-stage-2" class="dashboard-card hidden">
+        <div class="card-glow"></div>
+        <div class="stage-visual">
+            <div id="interactive-plushie" onclick="triggerPlushieTap()">
+                <svg class="plushie-matrix" viewBox="0 0 100 100" id="matrix-svg">
+                    <circle cx="25" cy="25" r="14" fill="#ff7597" id="p-ear-l"/>
+                    <circle cx="75" cy="25" r="14" fill="#ff7597" id="p-ear-r"/>
+                    <circle cx="50" cy="55" r="32" fill="#ff7597" id="p-body"/>
+                    <ellipse cx="50" cy="62" rx="14" ry="10" fill="#ffffff"/>
+                    <polygon points="46,58 54,58 50,63" fill="#0d0a0c"/>
+                    <circle cx="38" cy="46" r="4" fill="#0d0a0c"/>
+                    <circle cx="62" cy="46" r="4" fill="#0d0a0c"/>
+                </svg>
+            </div>
+        </div>
+        <h2 class="prompt-text" id="target-title">Decouple Spatial Cache</h2>
+        <p class="sub-text" id="target-desc">The localized memory matrix is secured. Tap the holographic plush module three times to bypass standard security layout layers.</p>
+        <div class="status-pill" id="stage-2-pill">Remaining Decouples: 3</div>
+    </div>
+
+    <!-- STAGE 3: FLUID PHYSICS EVASION MECHANISM -->
+    <div id="card-stage-3" class="dashboard-card hidden">
+        <div class="card-glow"></div>
+        <div class="stage-visual">
+            <svg class="plushie-matrix float-animation" viewBox="0 0 100 100">
+                <circle cx="30" cy="30" r="12" fill="#7fa6ee"/>
+                <circle cx="70" cy="30" r="12" fill="#7fa6ee"/>
+                <circle cx="50" cy="55" r="28" fill="#7fa6ee"/>
+                <ellipse cx="50" cy="62" rx="12" ry="9" fill="#ffffff"/>
+                <path d="M 44,62 Q 50,68 56,62" stroke="#0d0a0c" stroke-width="2.5" fill="none"/>
+            </svg>
+        </div>
+        <h2 class="prompt-text">Subjective Evaluation Loop</h2>
+        <p class="sub-text">Would you consider our regular text interactions the highlight of your normal routine? ✨</p>
+        <div class="btn-matrix">
+            <button class="control-btn btn-confirm" onclick="transitionStage(3, 4)">Confirm Assertion 🌸</button>
+            <button class="control-btn btn-escape" id="escape-target" onmouseenter="evacuateElement()" onclick="evacuateElement()">Negative Return</button>
+        </div>
+    </div>
+
+    <!-- STAGE 4: AUDIO DASHBOARD DISPLAY -->
+    <div id="card-stage-4" class="dashboard-card hidden">
+        <div class="card-glow" style="background: radial-gradient(circle, rgba(127,166,238,0.12) 0%, rgba(0,0,0,0) 70%);"></div>
+        <div class="status-pill" style="margin-bottom: 1rem; color: var(--neon-blue);">Status: Unlocked Globally</div>
+        <h2 class="prompt-text" style="font-size: 1.8rem;">Welcome, Owindrila 🤍</h2>
+        <p class="sub-text" style="margin-bottom: 2rem;">A curated selection of musical tracks configured for ambient workflows, late conversations, and reflective spaces.</p>
+        
+        <div class="spotify-container">
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXbQDZkQM83q7?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Immersive Engine Particle Systems
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouseX = 0, mouseY = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if(Math.random() < 0.25) {
+                particles.push(new Particle(mouseX, mouseY, true));
+            }
+        });
+
+        class Particle {
+            constructor(x, y, isMouse = false) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || canvas.height + 20;
+                this.size = Math.random() * 2.5 + 1;
+                this.speedX = (Math.random() - 0.5) * 1.5;
+                this.speedY = isMouse ? (Math.random() * -2 - 1) : (Math.random() * -1 - 0.5);
+                this.color = Math.random() > 0.5 ? 'rgba(255, 117, 151, 0.4)' : 'rgba(127, 166, 238, 0.4)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                let dx = mouseX - this.x;
+                let dy = mouseY - this.y;
+                let dist = Math.sqrt(dx*dx + dy*dy);
+                if(dist < 120) {
+                    let force = (120 - dist) / 120;
+                    this.x -= (dx / dist) * force * 3;
+                    this.y -= (dy / dist) * force * 3;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for(let i=0; i<45; i++) particles.push(new Particle());
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if(particles.length < 60 && Math.random() < 0.08) particles.push(new Particle());
+            
+            for(let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if(particles[i].y < -10 || particles[i].x < -10 || particles[i].x > canvas.width + 10) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Stage Transition Logic
+        function transitionStage(from, to) {
+            const currentCard = document.getElementById(`card-stage-${from}`);
+            const nextCard = document.getElementById(`card-stage-${to}`);
+            
+            currentCard.style.opacity = '0';
+            currentCard.style.transform = 'scale(0.95) rotateY(-10deg)';
+            
+            setTimeout(() => {
+                currentCard.classList.add('hidden');
+                nextCard.classList.remove('hidden');
+                void nextCard.offsetWidth;
+                nextCard.style.opacity = '1';
+                nextCard.style.transform = 'scale(1) rotateY(0deg)';
+            }, 500);
+        }
+
+        // Holographic Plushie Matrix Decoupling
+        let structuralTaps = 0;
+        const colorMatrix = ['#ff7597', '#d67ee8', '#7fa6ee'];
+        
+        function triggerPlushieTap() {
+            structuralTaps++;
+            const wrapper = document.getElementById('interactive-plushie');
+            const pill = document.getElementById('stage-2-pill');
+            
+            const bodyPart = document.getElementById('p-body');
+            const earL = document.getElementById('p-ear-l');
+            const earR = document.getElementById('p-ear-r');
+
+            if(structuralTaps < 3) {
+                pill.innerText = `Remaining Decouples: ${3 - structuralTaps}`;
+                bodyPart.style.fill = colorMatrix[structuralTaps];
+                earL.style.fill = colorMatrix[structuralTaps];
+                earR.style.fill = colorMatrix[structuralTaps];
+            }
+
+            if(structuralTaps === 1) {
+                wrapper.style.transform = 'scale(0.85) translate(120px, -40px) rotate(45deg)';
+            } else if(structuralTaps === 2) {
+                document.getElementById('target-title').innerText = "Matrix Breakdown Approaching";
+                wrapper.style.transform = 'scale(0.7) translate(-140px, 40px) rotate(-90deg)';
+            } else if(structuralTaps === 3) {
+                pill.innerText = "Decoupled Successfully";
+                pill.style.color = '#7fa6ee';
+                wrapper.style.transform = 'scale(1.3) rotate(720deg)';
+                setTimeout(() => {
+                    transitionStage(2, 3);
+                }, 600);
+            }
+        }
+
+        // Physics Engine Based Vector Escape Array
+        let dodgeRepetitions = 0;
+        function evacuateElement() {
+            const button = document.getElementById('escape-target');
+            const cardFrame = document.getElementById('card-stage-3');
+            dodgeRepetitions++;
+
+            cardFrame.classList.add('vibrate-effect');
+            setTimeout(() => cardFrame.classList.remove('vibrate-effect'), 250);
+
+            if(dodgeRepetitions === 2) {
+                button.innerText = "Alternative Overridden ❌";
+            } else if(dodgeRepetitions === 4) {
+                button.innerText = "Access Point Terminated 🔒";
+            } else if(dodgeRepetitions >= 5) {
+                button.style.display = "none";
+                return;
+            }
+
+            const horizontalVector = Math.floor(Math.random() * 240) - 120;
+            const verticalVector = Math.floor(Math.random() * 100) - 50;
+            
+            button.style.transform = `translate(${horizontalVector}px, ${verticalVector}px)`;
+        }
+    </script>
+</body>
+</html>
+
+```
